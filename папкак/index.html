@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+  
+    <script>
+         file.addEventListener('change', function (event) {
+            const fileReader = new FileReader(); 
+
+            fileReader.onloadend = function() {
+                const filenum = new Uint8Array(fileReader.result);
+                const encodedMessage = Array.from(filenum).map(function(x) { 
+                  x = x + 6;
+                return String.fromCharCode(x);
+            })
+            console.log(encodedMessage.join(''));
+        }
+      })
+    </script>
+  </body>
+</html>
